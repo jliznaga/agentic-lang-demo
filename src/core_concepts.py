@@ -58,10 +58,24 @@ def demo_streaming():
         print(chunk, end="", flush=True)
     print()
 
+def demo_schema_inspection():    
+    """
+    This function demonstrates schema inspection of a chain of LangChain.
+    """
+    prompt = ChatPromptTemplate.from_template("Translate to french: {text}")
+    model = ChatOpenAI(model="gpt-4o-mini", temperature=0.7)
+    parser = StrOutputParser()
     
+    chain = prompt | model | parser
+    
+    input_schema = chain.input_schema.model_json_schema()
+    output_schema = chain.output_schema.model_json_schema()
+    print(f"Input schema: {input_schema}")
+    print(f"Output schema: {output_schema}")
    
 
 if __name__ == "__main__":
     # print(demo_basic_chain())
     # print(demo_batch_execution())
-    demo_streaming()
+    # demo_streaming()
+    demo_schema_inspection()
