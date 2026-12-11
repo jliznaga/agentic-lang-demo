@@ -73,9 +73,28 @@ def demo_schema_inspection():
     print(f"Input schema: {input_schema}")
     print(f"Output schema: {output_schema}")
    
+def exercise_first_chain():
+    """
+    EXERCISE: Create a chain that:
+    1. Takes a product name and target audience
+    2. Generates a marketing tagline for the product
+    3. Returns just the tagline as a string
+    """
+
+    prompt = ChatPromptTemplate.from_template("Generate a marketing tagline for the following product: {product} targeting {audience}")
+    model = ChatOpenAI(model="gpt-4o-mini", temperature=0.7)
+    parser = StrOutputParser()
+    
+    chain = prompt | model | parser
+
+    response = chain.invoke({"product": "Smartwatch", "audience": "Tech-savvy fitness enthusiasts"})
+    print(response)
+    
+    return chain
 
 if __name__ == "__main__":
     # print(demo_basic_chain())
     # print(demo_batch_execution())
     # demo_streaming()
-    demo_schema_inspection()
+    # demo_schema_inspection()
+    exercise_first_chain()
