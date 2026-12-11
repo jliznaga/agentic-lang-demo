@@ -24,5 +24,23 @@ def demo_basic_chain():
 
     return chain
 
+def demo_batch_execution():
+    """
+    This function demonstrates batch execution of a chain of LangChain.
+    """
+    prompt = ChatPromptTemplate.from_template("Translate to french: {text}")
+    model = ChatOpenAI(model="gpt-4o-mini", temperature=0.7)
+    parser = StrOutputParser()
+    
+    chain = prompt | model | parser
+
+    # Batch execution
+    inputs = [{"text": "Hello, how are you?"}, {"text": "What is the capital of France?"}]
+    responses = chain.batch(inputs)
+    for input, response in zip(inputs, responses):
+        print(f"Input: {input['text']}\nOutput: {response}\n")
+        
+    return responses
 if __name__ == "__main__":
-    print(demo_basic_chain())
+    # print(demo_basic_chain())
+    print(demo_batch_execution())
