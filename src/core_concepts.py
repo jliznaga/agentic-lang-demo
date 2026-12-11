@@ -41,6 +41,27 @@ def demo_batch_execution():
         print(f"Input: {input['text']}\nOutput: {response}\n")
         
     return responses
+
+def demo_streaming():
+    """
+    This function demonstrates streaming of a chain of LangChain.
+    """
+    prompt = ChatPromptTemplate.from_template("Write a haiku about: {topic}")
+    model = ChatOpenAI(model="gpt-4o-mini", temperature=0.7)
+    parser = StrOutputParser()
+    
+    chain = prompt | model | parser
+
+    # Streaming execution
+    print("Streaming execution:")
+    for chunk in chain.stream({"topic": "nature"}):
+        print(chunk, end="", flush=True)
+    print()
+
+    
+   
+
 if __name__ == "__main__":
     # print(demo_basic_chain())
-    print(demo_batch_execution())
+    # print(demo_batch_execution())
+    demo_streaming()
