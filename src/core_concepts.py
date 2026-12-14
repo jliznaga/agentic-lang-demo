@@ -2,6 +2,7 @@ from dotenv import load_dotenv
 from langchain_core.prompts import ChatPromptTemplate
 from langchain_core.output_parsers import StrOutputParser
 from langchain_openai import ChatOpenAI
+from langchain.chat_models import init_chat_model
 
 
 load_dotenv()
@@ -91,6 +92,12 @@ def exercise_first_chain():
     print(response)
     
     return chain
+
+def new_way():
+    # the universal way to initialize a model
+    model = init_chat_model(model="gpt-4o-mini", temperature=0.7, max_tokens=1500)
+    
+
 
 if __name__ == "__main__":
     # print(demo_basic_chain())
